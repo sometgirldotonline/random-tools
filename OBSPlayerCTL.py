@@ -1,6 +1,7 @@
 # Put media player information in OBS. See the elems variable to see how to name the browser sources and texts
 # This code is licensed under MPL 2.0 License
 # (c) 2025, Lily of sometgirl.online
+# see OBSPlayerCTL-integrated.py for a more up-to-date version that works within OBS' own scripting function
 import obsws_python as obs
 import time
 import subprocess
