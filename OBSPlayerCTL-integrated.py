@@ -57,7 +57,15 @@ def tick():
         if subprocess.run(OBS_MODE+["status", "-p", player],capture_output=True, text=True, check=True).stdout.strip() == "Playing" and selectedPlayer is None and player.split(".")[0] not in ignore:
             selectedPlayer = player
     if selectedPlayer == None:
-        selectedPlayer = players[0]
+        for elem in elems:
+            elemname = elems[elem]
+            settingKn = _elem_key_name[elem]
+            data = "Nothing is playing"
+            if elem == "art":
+                data = """data:text/html,<html><body style="background-color:white;color:black;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:sans-serif;font-weight:bold;text-align:center;"><h1>NO<br>MEDIA</h1></body></html>"""
+
+            update_prop(elemname, settingKn, data)
+        return # did not find a player, don't show any of them
     print(f"Chose: {selectedPlayer}")
     for elem in elems:
         metaname = metas[elem]
